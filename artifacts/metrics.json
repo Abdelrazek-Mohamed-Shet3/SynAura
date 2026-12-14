@@ -1,0 +1,1268 @@
+{
+  "device": "mps",
+  "training_time_sec": 11814.0,
+  "emotion_labels": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "fear",
+    "surprise"
+  ],
+  "dataset_summary": {
+    "audio_total": 9723,
+    "audio_train": 8665,
+    "audio_val": 1383,
+    "audio_test": 1387,
+    "text_train": 18560,
+    "text_val": 2300,
+    "text_test": 2300,
+    "face_train": 28385,
+    "face_val": 3476,
+    "face_test": 3479,
+    "vocab_size": 7471
+  },
+  "models": {
+    "audio_only": {
+      "accuracy": 0.7426,
+      "macro_precision": 0.7562,
+      "macro_recall": 0.7657,
+      "macro_f1": 0.7581,
+      "confusion_matrix": [
+        [
+          185,
+          8,
+          36,
+          6,
+          4,
+          0
+        ],
+        [
+          11,
+          171,
+          9,
+          37,
+          30,
+          8
+        ],
+        [
+          24,
+          7,
+          206,
+          9,
+          20,
+          0
+        ],
+        [
+          1,
+          19,
+          3,
+          233,
+          6,
+          4
+        ],
+        [
+          4,
+          38,
+          55,
+          11,
+          156,
+          2
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          79
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "neutral",
+          "precision": 0.8222,
+          "recall": 0.7741,
+          "f1": 0.7974,
+          "support": 239
+        },
+        {
+          "label": "happy",
+          "precision": 0.6895,
+          "recall": 0.6429,
+          "f1": 0.6654,
+          "support": 266
+        },
+        {
+          "label": "sad",
+          "precision": 0.6667,
+          "recall": 0.7744,
+          "f1": 0.7165,
+          "support": 266
+        },
+        {
+          "label": "angry",
+          "precision": 0.7872,
+          "recall": 0.8759,
+          "f1": 0.8292,
+          "support": 266
+        },
+        {
+          "label": "fear",
+          "precision": 0.7222,
+          "recall": 0.5865,
+          "f1": 0.6473,
+          "support": 266
+        },
+        {
+          "label": "surprise",
+          "precision": 0.8495,
+          "recall": 0.9405,
+          "f1": 0.8927,
+          "support": 84
+        }
+      ],
+      "ravdess_accuracy": 0.6319,
+      "tess_accuracy": 0.9972,
+      "cremad_accuracy": 0.6569
+    },
+    "text_only": {
+      "accuracy": 0.9504,
+      "macro_precision": 0.9058,
+      "macro_recall": 0.9229,
+      "macro_f1": 0.9139,
+      "confusion_matrix": [
+        [
+          300,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          833,
+          5,
+          6,
+          3,
+          7
+        ],
+        [
+          0,
+          11,
+          545,
+          18,
+          7,
+          0
+        ],
+        [
+          1,
+          2,
+          7,
+          254,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          5,
+          201,
+          13
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          11,
+          53
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "neutral",
+          "precision": 0.9967,
+          "recall": 1.0,
+          "f1": 0.9983,
+          "support": 300
+        },
+        {
+          "label": "happy",
+          "precision": 0.9823,
+          "recall": 0.9754,
+          "f1": 0.9788,
+          "support": 854
+        },
+        {
+          "label": "sad",
+          "precision": 0.9698,
+          "recall": 0.938,
+          "f1": 0.9536,
+          "support": 581
+        },
+        {
+          "label": "angry",
+          "precision": 0.8975,
+          "recall": 0.9236,
+          "f1": 0.9104,
+          "support": 275
+        },
+        {
+          "label": "fear",
+          "precision": 0.8627,
+          "recall": 0.8973,
+          "f1": 0.8796,
+          "support": 224
+        },
+        {
+          "label": "surprise",
+          "precision": 0.726,
+          "recall": 0.803,
+          "f1": 0.7626,
+          "support": 66
+        }
+      ]
+    },
+    "face_only": {
+      "accuracy": 0.7088,
+      "macro_precision": 0.6929,
+      "macro_recall": 0.6932,
+      "macro_f1": 0.6925,
+      "confusion_matrix": [
+        [
+          411,
+          33,
+          81,
+          35,
+          39,
+          9
+        ],
+        [
+          31,
+          810,
+          19,
+          17,
+          16,
+          20
+        ],
+        [
+          99,
+          17,
+          325,
+          60,
+          64,
+          5
+        ],
+        [
+          46,
+          17,
+          64,
+          315,
+          34,
+          4
+        ],
+        [
+          44,
+          12,
+          82,
+          71,
+          271,
+          29
+        ],
+        [
+          11,
+          16,
+          2,
+          10,
+          26,
+          334
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "neutral",
+          "precision": 0.6402,
+          "recall": 0.676,
+          "f1": 0.6576,
+          "support": 608
+        },
+        {
+          "label": "happy",
+          "precision": 0.895,
+          "recall": 0.8872,
+          "f1": 0.8911,
+          "support": 913
+        },
+        {
+          "label": "sad",
+          "precision": 0.5672,
+          "recall": 0.5702,
+          "f1": 0.5687,
+          "support": 570
+        },
+        {
+          "label": "angry",
+          "precision": 0.6201,
+          "recall": 0.6562,
+          "f1": 0.6377,
+          "support": 480
+        },
+        {
+          "label": "fear",
+          "precision": 0.6022,
+          "recall": 0.5324,
+          "f1": 0.5652,
+          "support": 509
+        },
+        {
+          "label": "surprise",
+          "precision": 0.8329,
+          "recall": 0.8371,
+          "f1": 0.835,
+          "support": 399
+        }
+      ]
+    },
+    "multimodal_fusion": {
+      "accuracy": 0.9301,
+      "macro_precision": 0.9328,
+      "macro_recall": 0.9374,
+      "macro_f1": 0.9341,
+      "confusion_matrix": [
+        [
+          232,
+          1,
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          260,
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          17,
+          3,
+          226,
+          5,
+          15,
+          0
+        ],
+        [
+          3,
+          2,
+          2,
+          257,
+          1,
+          1
+        ],
+        [
+          7,
+          8,
+          6,
+          11,
+          232,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          83
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "neutral",
+          "precision": 0.8923,
+          "recall": 0.9707,
+          "f1": 0.9299,
+          "support": 239
+        },
+        {
+          "label": "happy",
+          "precision": 0.9455,
+          "recall": 0.9774,
+          "f1": 0.9612,
+          "support": 266
+        },
+        {
+          "label": "sad",
+          "precision": 0.9456,
+          "recall": 0.8496,
+          "f1": 0.895,
+          "support": 266
+        },
+        {
+          "label": "angry",
+          "precision": 0.9312,
+          "recall": 0.9662,
+          "f1": 0.9483,
+          "support": 266
+        },
+        {
+          "label": "fear",
+          "precision": 0.928,
+          "recall": 0.8722,
+          "f1": 0.8992,
+          "support": 266
+        },
+        {
+          "label": "surprise",
+          "precision": 0.954,
+          "recall": 0.9881,
+          "f1": 0.9708,
+          "support": 84
+        }
+      ]
+    },
+    "ablation_paired_test": {
+      "multimodal_fusion": {
+        "accuracy": 0.9301,
+        "macro_precision": 0.9328,
+        "macro_recall": 0.9374,
+        "macro_f1": 0.9341,
+        "confusion_matrix": [
+          [
+            232,
+            1,
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            260,
+            0,
+            2,
+            2,
+            1
+          ],
+          [
+            17,
+            3,
+            226,
+            5,
+            15,
+            0
+          ],
+          [
+            3,
+            2,
+            2,
+            257,
+            1,
+            1
+          ],
+          [
+            7,
+            8,
+            6,
+            11,
+            232,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            83
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "neutral",
+            "precision": 0.8923,
+            "recall": 0.9707,
+            "f1": 0.9299,
+            "support": 239
+          },
+          {
+            "label": "happy",
+            "precision": 0.9455,
+            "recall": 0.9774,
+            "f1": 0.9612,
+            "support": 266
+          },
+          {
+            "label": "sad",
+            "precision": 0.9456,
+            "recall": 0.8496,
+            "f1": 0.895,
+            "support": 266
+          },
+          {
+            "label": "angry",
+            "precision": 0.9312,
+            "recall": 0.9662,
+            "f1": 0.9483,
+            "support": 266
+          },
+          {
+            "label": "fear",
+            "precision": 0.928,
+            "recall": 0.8722,
+            "f1": 0.8992,
+            "support": 266
+          },
+          {
+            "label": "surprise",
+            "precision": 0.954,
+            "recall": 0.9881,
+            "f1": 0.9708,
+            "support": 84
+          }
+        ]
+      },
+      "bimodal_audio_text": {
+        "accuracy": 0.9791,
+        "macro_precision": 0.9754,
+        "macro_recall": 0.9818,
+        "macro_f1": 0.9784,
+        "confusion_matrix": [
+          [
+            239,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            261,
+            2,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            260,
+            1,
+            4,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            254,
+            4,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            260,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            84
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "neutral",
+            "precision": 0.9917,
+            "recall": 1.0,
+            "f1": 0.9958,
+            "support": 239
+          },
+          {
+            "label": "happy",
+            "precision": 0.9849,
+            "recall": 0.9812,
+            "f1": 0.9831,
+            "support": 266
+          },
+          {
+            "label": "sad",
+            "precision": 0.9848,
+            "recall": 0.9774,
+            "f1": 0.9811,
+            "support": 266
+          },
+          {
+            "label": "angry",
+            "precision": 0.9807,
+            "recall": 0.9549,
+            "f1": 0.9676,
+            "support": 266
+          },
+          {
+            "label": "fear",
+            "precision": 0.9665,
+            "recall": 0.9774,
+            "f1": 0.972,
+            "support": 266
+          },
+          {
+            "label": "surprise",
+            "precision": 0.9438,
+            "recall": 1.0,
+            "f1": 0.9711,
+            "support": 84
+          }
+        ]
+      },
+      "fusion_audio_only_ablation": {
+        "accuracy": 0.6921,
+        "macro_precision": 0.7126,
+        "macro_recall": 0.7248,
+        "macro_f1": 0.7083,
+        "confusion_matrix": [
+          [
+            208,
+            5,
+            12,
+            9,
+            5,
+            0
+          ],
+          [
+            19,
+            161,
+            4,
+            53,
+            20,
+            9
+          ],
+          [
+            57,
+            2,
+            122,
+            18,
+            67,
+            0
+          ],
+          [
+            4,
+            14,
+            2,
+            233,
+            9,
+            4
+          ],
+          [
+            16,
+            44,
+            24,
+            25,
+            156,
+            1
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            80
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "neutral",
+            "precision": 0.6842,
+            "recall": 0.8703,
+            "f1": 0.7661,
+            "support": 239
+          },
+          {
+            "label": "happy",
+            "precision": 0.7,
+            "recall": 0.6053,
+            "f1": 0.6492,
+            "support": 266
+          },
+          {
+            "label": "sad",
+            "precision": 0.7439,
+            "recall": 0.4586,
+            "f1": 0.5674,
+            "support": 266
+          },
+          {
+            "label": "angry",
+            "precision": 0.6893,
+            "recall": 0.8759,
+            "f1": 0.7715,
+            "support": 266
+          },
+          {
+            "label": "fear",
+            "precision": 0.607,
+            "recall": 0.5865,
+            "f1": 0.5966,
+            "support": 266
+          },
+          {
+            "label": "surprise",
+            "precision": 0.8511,
+            "recall": 0.9524,
+            "f1": 0.8989,
+            "support": 84
+          }
+        ]
+      },
+      "fusion_text_only_ablation": {
+        "accuracy": 0.9394,
+        "macro_precision": 0.9254,
+        "macro_recall": 0.9365,
+        "macro_f1": 0.9301,
+        "confusion_matrix": [
+          [
+            239,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            261,
+            2,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            257,
+            4,
+            3,
+            0
+          ],
+          [
+            1,
+            8,
+            12,
+            234,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            7,
+            236,
+            18
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            7,
+            76
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "neutral",
+            "precision": 0.9958,
+            "recall": 1.0,
+            "f1": 0.9979,
+            "support": 239
+          },
+          {
+            "label": "happy",
+            "precision": 0.9631,
+            "recall": 0.9812,
+            "f1": 0.9721,
+            "support": 266
+          },
+          {
+            "label": "sad",
+            "precision": 0.9278,
+            "recall": 0.9662,
+            "f1": 0.9466,
+            "support": 266
+          },
+          {
+            "label": "angry",
+            "precision": 0.9512,
+            "recall": 0.8797,
+            "f1": 0.9141,
+            "support": 266
+          },
+          {
+            "label": "fear",
+            "precision": 0.9147,
+            "recall": 0.8872,
+            "f1": 0.9008,
+            "support": 266
+          },
+          {
+            "label": "surprise",
+            "precision": 0.8,
+            "recall": 0.9048,
+            "f1": 0.8492,
+            "support": 84
+          }
+        ]
+      },
+      "fusion_face_only_ablation": {
+        "accuracy": 0.6352,
+        "macro_precision": 0.6256,
+        "macro_recall": 0.654,
+        "macro_f1": 0.6353,
+        "confusion_matrix": [
+          [
+            137,
+            14,
+            46,
+            18,
+            13,
+            11
+          ],
+          [
+            9,
+            237,
+            4,
+            3,
+            4,
+            9
+          ],
+          [
+            33,
+            9,
+            141,
+            28,
+            54,
+            1
+          ],
+          [
+            36,
+            13,
+            31,
+            152,
+            28,
+            6
+          ],
+          [
+            22,
+            9,
+            39,
+            25,
+            146,
+            25
+          ],
+          [
+            1,
+            4,
+            1,
+            1,
+            9,
+            68
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "neutral",
+            "precision": 0.5756,
+            "recall": 0.5732,
+            "f1": 0.5744,
+            "support": 239
+          },
+          {
+            "label": "happy",
+            "precision": 0.8287,
+            "recall": 0.891,
+            "f1": 0.8587,
+            "support": 266
+          },
+          {
+            "label": "sad",
+            "precision": 0.5382,
+            "recall": 0.5301,
+            "f1": 0.5341,
+            "support": 266
+          },
+          {
+            "label": "angry",
+            "precision": 0.6696,
+            "recall": 0.5714,
+            "f1": 0.6166,
+            "support": 266
+          },
+          {
+            "label": "fear",
+            "precision": 0.5748,
+            "recall": 0.5489,
+            "f1": 0.5615,
+            "support": 266
+          },
+          {
+            "label": "surprise",
+            "precision": 0.5667,
+            "recall": 0.8095,
+            "f1": 0.6667,
+            "support": 84
+          }
+        ]
+      },
+      "avg_audio_gate_weight": 0.3214,
+      "avg_text_gate_weight": 0.3582,
+      "avg_face_gate_weight": 0.3204
+    }
+  },
+  "histories": {
+    "audio_branch": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2847,
+        "val_loss": 1.162,
+        "val_accuracy": 0.5741,
+        "val_macro_f1": 0.5911
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.0435,
+        "val_loss": 1.0337,
+        "val_accuracy": 0.6551,
+        "val_macro_f1": 0.6689
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.9462,
+        "val_loss": 1.1536,
+        "val_accuracy": 0.603,
+        "val_macro_f1": 0.623
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.9065,
+        "val_loss": 0.9054,
+        "val_accuracy": 0.6978,
+        "val_macro_f1": 0.7136
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.8559,
+        "val_loss": 1.0646,
+        "val_accuracy": 0.6399,
+        "val_macro_f1": 0.6768
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.8259,
+        "val_loss": 0.8902,
+        "val_accuracy": 0.7173,
+        "val_macro_f1": 0.7384
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.7711,
+        "val_loss": 0.9291,
+        "val_accuracy": 0.7137,
+        "val_macro_f1": 0.7281
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.7425,
+        "val_loss": 0.8384,
+        "val_accuracy": 0.7383,
+        "val_macro_f1": 0.7571
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.6836,
+        "val_loss": 0.855,
+        "val_accuracy": 0.7325,
+        "val_macro_f1": 0.7525
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.6513,
+        "val_loss": 0.8447,
+        "val_accuracy": 0.7332,
+        "val_macro_f1": 0.7545
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.62,
+        "val_loss": 0.8385,
+        "val_accuracy": 0.7527,
+        "val_macro_f1": 0.772
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.5856,
+        "val_loss": 0.8529,
+        "val_accuracy": 0.7578,
+        "val_macro_f1": 0.7746
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.5496,
+        "val_loss": 0.8203,
+        "val_accuracy": 0.7563,
+        "val_macro_f1": 0.7735
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.5292,
+        "val_loss": 0.8436,
+        "val_accuracy": 0.7643,
+        "val_macro_f1": 0.7795
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.5048,
+        "val_loss": 0.8571,
+        "val_accuracy": 0.7549,
+        "val_macro_f1": 0.7704
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.4957,
+        "val_loss": 0.8535,
+        "val_accuracy": 0.7578,
+        "val_macro_f1": 0.7747
+      }
+    ],
+    "text_branch": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2109,
+        "val_loss": 0.7308,
+        "val_accuracy": 0.8357,
+        "val_macro_f1": 0.8264
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6673,
+        "val_loss": 0.5238,
+        "val_accuracy": 0.9165,
+        "val_macro_f1": 0.8936
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.5235,
+        "val_loss": 0.4823,
+        "val_accuracy": 0.9378,
+        "val_macro_f1": 0.9154
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.4728,
+        "val_loss": 0.4615,
+        "val_accuracy": 0.9474,
+        "val_macro_f1": 0.925
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.4473,
+        "val_loss": 0.4461,
+        "val_accuracy": 0.9552,
+        "val_macro_f1": 0.9338
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.4241,
+        "val_loss": 0.4366,
+        "val_accuracy": 0.9557,
+        "val_macro_f1": 0.93
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.411,
+        "val_loss": 0.442,
+        "val_accuracy": 0.9548,
+        "val_macro_f1": 0.9319
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.4039,
+        "val_loss": 0.4375,
+        "val_accuracy": 0.9535,
+        "val_macro_f1": 0.9277
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.3967,
+        "val_loss": 0.4359,
+        "val_accuracy": 0.9609,
+        "val_macro_f1": 0.942
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.3898,
+        "val_loss": 0.4383,
+        "val_accuracy": 0.9587,
+        "val_macro_f1": 0.9363
+      }
+    ],
+    "face_branch": [
+      {
+        "epoch": 1,
+        "train_loss": 1.3365,
+        "val_loss": 1.1712,
+        "val_accuracy": 0.6286,
+        "val_macro_f1": 0.5999
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.15,
+        "val_loss": 1.1119,
+        "val_accuracy": 0.6709,
+        "val_macro_f1": 0.6481
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.0515,
+        "val_loss": 1.0836,
+        "val_accuracy": 0.685,
+        "val_macro_f1": 0.6622
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.9496,
+        "val_loss": 1.0984,
+        "val_accuracy": 0.6755,
+        "val_macro_f1": 0.6538
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.8469,
+        "val_loss": 1.0791,
+        "val_accuracy": 0.6833,
+        "val_macro_f1": 0.6679
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.7616,
+        "val_loss": 1.1187,
+        "val_accuracy": 0.6876,
+        "val_macro_f1": 0.6685
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.6974,
+        "val_loss": 1.1402,
+        "val_accuracy": 0.7008,
+        "val_macro_f1": 0.682
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.6478,
+        "val_loss": 1.0885,
+        "val_accuracy": 0.7025,
+        "val_macro_f1": 0.6826
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.6163,
+        "val_loss": 1.1481,
+        "val_accuracy": 0.7011,
+        "val_macro_f1": 0.6816
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.5906,
+        "val_loss": 1.1501,
+        "val_accuracy": 0.7051,
+        "val_macro_f1": 0.6875
+      }
+    ],
+    "fusion_net": [
+      {
+        "epoch": 1,
+        "train_loss": 0.3856,
+        "val_loss": 0.535,
+        "val_accuracy": 0.8879,
+        "val_macro_f1": 0.8904
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3742,
+        "val_loss": 0.5421,
+        "val_accuracy": 0.8959,
+        "val_macro_f1": 0.9004
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3656,
+        "val_loss": 0.4534,
+        "val_accuracy": 0.9183,
+        "val_macro_f1": 0.9218
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.365,
+        "val_loss": 0.436,
+        "val_accuracy": 0.9226,
+        "val_macro_f1": 0.928
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.3507,
+        "val_loss": 0.563,
+        "val_accuracy": 0.885,
+        "val_macro_f1": 0.8906
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.3403,
+        "val_loss": 0.4863,
+        "val_accuracy": 0.9067,
+        "val_macro_f1": 0.911
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.328,
+        "val_loss": 0.5192,
+        "val_accuracy": 0.8973,
+        "val_macro_f1": 0.9028
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.3206,
+        "val_loss": 0.5331,
+        "val_accuracy": 0.9009,
+        "val_macro_f1": 0.9065
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.3164,
+        "val_loss": 0.5099,
+        "val_accuracy": 0.9089,
+        "val_macro_f1": 0.9125
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.3104,
+        "val_loss": 0.5334,
+        "val_accuracy": 0.8995,
+        "val_macro_f1": 0.9054
+      }
+    ]
+  },
+  "curated_samples_count": 12
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sample_neutral_ravdess_0",
+    "filename": "sample_neutral_ravdess_0.wav",
+    "face_filename": "face_neutral_0.jpg",
+    "true_emotion": "neutral",
+    "source": "RAVDESS",
+    "speaker": "ravdess_24",
+    "spoken_transcript": "Kids are talking by the door",
+    "suggested_text": "We are reviewing the schedule for tomorrow"
+  },
+  {
+    "id": "sample_neutral_tess_1",
+    "filename": "sample_neutral_tess_1.wav",
+    "face_filename": "face_neutral_1.jpg",
+    "true_emotion": "neutral",
+    "source": "TESS",
+    "speaker": "tess_oaf",
+    "spoken_transcript": "Say the word peg",
+    "suggested_text": "Say the word peg"
+  },
+  {
+    "id": "sample_happy_ravdess_0",
+    "filename": "sample_happy_ravdess_0.wav",
+    "face_filename": "face_happy_0.jpg",
+    "true_emotion": "happy",
+    "source": "RAVDESS",
+    "speaker": "ravdess_23",
+    "spoken_transcript": "Dogs are sitting by the door",
+    "suggested_text": "I am genuinely thrilled with how well this turned out"
+  },
+  {
+    "id": "sample_happy_tess_1",
+    "filename": "sample_happy_tess_1.wav",
+    "face_filename": "face_happy_1.jpg",
+    "true_emotion": "happy",
+    "source": "TESS",
+    "speaker": "tess_yaf",
+    "spoken_transcript": "Say the word chain",
+    "suggested_text": "Say the word chain"
+  },
+  {
+    "id": "sample_sad_ravdess_0",
+    "filename": "sample_sad_ravdess_0.wav",
+    "face_filename": "face_sad_0.jpg",
+    "true_emotion": "sad",
+    "source": "RAVDESS",
+    "speaker": "ravdess_22",
+    "spoken_transcript": "Dogs are sitting by the door",
+    "suggested_text": "I feel so exhausted and disappointed about what happened"
+  },
+  {
+    "id": "sample_sad_tess_1",
+    "filename": "sample_sad_tess_1.wav",
+    "face_filename": "face_sad_1.jpg",
+    "true_emotion": "sad",
+    "source": "TESS",
+    "speaker": "tess_oaf",
+    "spoken_transcript": "Say the word wag",
+    "suggested_text": "Say the word wag"
+  },
+  {
+    "id": "sample_angry_ravdess_0",
+    "filename": "sample_angry_ravdess_0.wav",
+    "face_filename": "face_angry_0.jpg",
+    "true_emotion": "angry",
+    "source": "RAVDESS",
+    "speaker": "ravdess_23",
+    "spoken_transcript": "Kids are talking by the door",
+    "suggested_text": "This is completely unacceptable and I am furious right now"
+  },
+  {
+    "id": "sample_angry_tess_1",
+    "filename": "sample_angry_tess_1.wav",
+    "face_filename": "face_angry_1.jpg",
+    "true_emotion": "angry",
+    "source": "TESS",
+    "speaker": "tess_oaf",
+    "spoken_transcript": "Say the word lose",
+    "suggested_text": "Say the word lose"
+  },
+  {
+    "id": "sample_fear_ravdess_0",
+    "filename": "sample_fear_ravdess_0.wav",
+    "face_filename": "face_fear_0.jpg",
+    "true_emotion": "fear",
+    "source": "RAVDESS",
+    "speaker": "ravdess_23",
+    "spoken_transcript": "Dogs are sitting by the door",
+    "suggested_text": "I am terrified that something might go wrong tonight"
+  },
+  {
+    "id": "sample_fear_tess_1",
+    "filename": "sample_fear_tess_1.wav",
+    "face_filename": "face_fear_1.jpg",
+    "true_emotion": "fear",
+    "source": "TESS",
+    "speaker": "tess_yaf",
+    "spoken_transcript": "Say the word ripe",
+    "suggested_text": "Say the word ripe"
+  },
+  {
+    "id": "sample_surprise_ravdess_0",
+    "filename": "sample_surprise_ravdess_0.wav",
+    "face_filename": "face_surprise_0.jpg",
+    "true_emotion": "surprise",
+    "source": "RAVDESS",
+    "speaker": "ravdess_22",
+    "spoken_transcript": "Dogs are sitting by the door",
+    "suggested_text": "Wait what I had no idea that was going to happen"
+  },
+  {
+    "id": "sample_surprise_tess_1",
+    "filename": "sample_surprise_tess_1.wav",
+    "face_filename": "face_surprise_1.jpg",
+    "true_emotion": "surprise",
+    "source": "TESS",
+    "speaker": "tess_yaf",
+    "spoken_transcript": "Say the word chair",
+    "suggested_text": "Say the word chair"
+  }
+]

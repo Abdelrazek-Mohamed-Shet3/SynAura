@@ -1,0 +1,28 @@
+# Python / Bytecode / Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# macOS / Editors
+.DS_Store
+.vscode/
+.idea/
+
+# Frontend Dependencies & Build Cache
+frontend/node_modules/
+frontend/dist/
+
+# Raw Multi-Modal Datasets (1.5 GB — RAVDESS, CREMA-D, TESS, FER-2013, Text)
+data/
+
+# Runtime SQLite DB & Uploaded Recordings
+artifacts/*.db
+artifacts/*.db-journal
+artifacts/uploads/
+
+# Large Trained PyTorch Checkpoints (hosted on GitHub Releases v1.0.0 due to >100 MB size)
+artifacts/checkpoints/*.pt
