@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sa-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07142b" />
+      <stop offset="55%" stop-color="#0d2645" />
+      <stop offset="100%" stop-color="#113c5e" />
+    </linearGradient>
+    <linearGradient id="sa-border" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.7" />
+    </linearGradient>
+    <radialGradient id="sa-core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#07142b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Frosted Obsidian Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sa-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#sa-border)" stroke-width="1.5" />
+  <circle cx="32" cy="32" r="23" fill="url(#sa-core-glow)" />
+
+  <!-- Top Tri-Modal Ribbons (Audio -> Text -> Vision) -->
+  <path d="M18 37 C11 23 22 13 37 10" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M22 33 C18 22 29 17 42 13.5" stroke="#2dd4bf" stroke-width="2.9" stroke-linecap="round" />
+  <path d="M26 29.5 C26 22 35 19.5 46 17.5" stroke="#818cf8" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- Bottom Mirror Tri-Modal Ribbons -->
+  <path d="M46 27 C53 41 42 51 27 54" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M42 31 C46 42 35 47 22 50.5" stroke="#2dd4bf" stroke-width="2.9" stroke-linecap="round" />
+  <path d="M38 34.5 C38 42 29 44.5 18 46.5" stroke="#818cf8" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- Inner Acoustic Soundwave Bars -->
+  <line x1="20.5" y1="29.5" x2="20.5" y2="34.5" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" />
+  <line x1="23.8" y1="27.5" x2="23.8" y2="36.5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+  <line x1="40.2" y1="27.5" x2="40.2" y2="36.5" stroke="#818cf8" stroke-width="2" stroke-linecap="round" />
+  <line x1="43.5" y1="29.5" x2="43.5" y2="34.5" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Central Cognitive Iris Ring & Core -->
+  <circle cx="32" cy="32" r="5.5" fill="#07142b" stroke="#67e8f9" stroke-width="1.8" />
+  <circle cx="32" cy="32" r="2.7" fill="#38bdf8" />
+</svg>

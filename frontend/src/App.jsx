@@ -37,6 +37,7 @@ import LiveWebcamCapture from "./components/LiveWebcamCapture";
 import SampleGallery from "./components/SampleGallery";
 import SessionTrajectory from "./components/SessionTrajectory";
 import SpectrogramCanvas from "./components/SpectrogramCanvas";
+import SynAuraLogo from "./components/SynAuraLogo";
 import { TEXTS } from "./i18n";
 
 const THEMES = {
@@ -579,9 +580,7 @@ export default function App() {
         <aside className="glass-sidebar flex w-full shrink-0 flex-col justify-between rounded-[28px] p-4 text-white lg:w-[248px]">
           <div>
             <div className="mb-6 flex items-center gap-3 rounded-2xl bg-white/10 p-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-cyan-300 text-slate-900 shadow-[0_6px_18px_rgba(34,211,238,0.45)]">
-                <AudioLines className="h-5 w-5" />
-              </div>
+              <SynAuraLogo className="h-10 w-10 shrink-0 drop-shadow-[0_6px_18px_rgba(34,211,238,0.45)]" />
               <div>
                 <div className="text-sm font-bold tracking-tight">SynAura</div>
                 <div className="text-[11px] text-sky-200/80">{t.brandSub}</div>

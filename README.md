@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/synaura_banner.jpg" alt="SynAura — Tri-Modal Cognitive Affect & Cross-Modal XAI" width="100%" />
+</p>
+
 # SynAura — Tri-Modal Cross-Modal Deep Learning for Cognitive Affect & Conflict Analysis
 
 **SynAura** is an end-to-end PyTorch Deep Learning and Cognitive Computing platform that fuses **Vocal Prosody** (`AudioBranchNet`), **Spoken Text Semantics** (`TextBranchNet`), and **Facial Expression Vision** (`FaceBranchNet`) via **Dual-Head Cross-Modal Attention Memory** (`SynAuraFusionNet`: Conflict Detector + Conflict-Gated 3-Way Cognitive Modality Gate).
