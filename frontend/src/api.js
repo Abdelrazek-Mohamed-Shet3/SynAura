@@ -30,7 +30,7 @@ export const api = {
     if (noiseSnrDb !== null) fd.append("noise_snr_db", String(noiseSnrDb));
     return request(`/api/samples/${id}/analyze`, { method: "POST", body: fd });
   },
-  analyzeUpload: ({ file, faceFile, faceFiles = [], transcript, textSource = "manual", mode, sourceType = "upload", autoTranscribe = true, noiseSnrDb = null }) => {
+  analyzeUpload: ({ file, faceFile, faceFiles = [], transcript, fallbackTranscript = "", textSource = "manual", mode, sourceType = "upload", autoTranscribe = true, noiseSnrDb = null }) => {
     const fd = new FormData();
     if (file) fd.append("file", file, file.name || "recording.webm");
     if (Array.isArray(faceFiles) && faceFiles.length > 0) {
@@ -39,6 +39,7 @@ export const api = {
       fd.append("face_file", faceFile, faceFile.name || "webcam.jpg");
     }
     fd.append("transcript", transcript || "");
+    if (fallbackTranscript) fd.append("fallback_transcript", fallbackTranscript);
     fd.append("text_source", textSource || "manual");
     fd.append("mode", mode || "auto");
     fd.append("source_type", sourceType);

@@ -235,6 +235,7 @@ export default function App() {
     faceOverride = undefined,
     faceFilesOverride = undefined,
     transcriptOverride = null,
+    fallbackTranscriptOverride = "",
     textSourceOverride = null,
     sourceType = "upload",
     snrOverride = undefined,
@@ -259,6 +260,7 @@ export default function App() {
           faceFile: faceToSend,
           faceFiles: faceListToSend,
           transcript: textToSend,
+          fallbackTranscript: fallbackTranscriptOverride,
           textSource: sourceToSend,
           mode,
           sourceType,
@@ -268,7 +270,7 @@ export default function App() {
       }
       setAnalysis(res);
       pushSessionTurn(res);
-      if (res.transcript && !textToSend.trim()) {
+      if (res.transcript && (!textToSend.trim() || res.transcribed_by_asr)) {
         setTranscript(res.transcript);
         if (res.transcribed_by_asr || res.text_source === "asr") {
           setTextSource("asr");
@@ -448,13 +450,16 @@ export default function App() {
 
   const toggleRecording = async () => {
     if (isRecording) {
-      mediaRecorderRef.current?.stop();
-      try {
-        speechRecRef.current?.stop();
-      } catch {
-        // ignore
-      }
       setIsRecording(false);
+      // Slight 140ms tail cushion preserves final spoken syllables before stopping the mic
+      setTimeout(() => {
+        try {
+          speechRecRef.current?.stop();
+        } catch {
+          // ignore
+        }
+        mediaRecorderRef.current?.stop();
+      }, 140);
       return;
     }
 
@@ -494,11 +499,13 @@ export default function App() {
           setSelectedFaceFile(burstFrames[0]);
           setSelectedFaceFiles(burstFrames);
         }
+        const preferWhisper = Boolean(autoWhisper && health?.asr_available);
         await runAnalysis({
           fileOverride: file,
           faceOverride: burstFrames[0] ?? selectedFaceFile,
           faceFilesOverride: burstFrames.length > 0 ? burstFrames : selectedFaceFiles,
-          transcriptOverride: capturedTranscript,
+          transcriptOverride: preferWhisper ? "" : capturedTranscript,
+          fallbackTranscriptOverride: capturedTranscript,
           textSourceOverride: "asr",
           sourceType: "mic",
         });

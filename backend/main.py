@@ -259,6 +259,7 @@ async def analyze_upload(
     face_file: Optional[UploadFile] = File(default=None),
     face_files: Optional[List[UploadFile]] = File(default=None),
     transcript: str = Form(default=""),
+    fallback_transcript: str = Form(default=""),
     text_source: str = Form(default="manual"),
     mode: str = Form(default="auto"),
     source_type: str = Form(default="upload"),
@@ -290,6 +291,7 @@ async def analyze_upload(
     face_bytes: Optional[bytes] = face_frames_list[0] if face_frames_list else None
 
     effective_transcript = (transcript or "").strip()
+    effective_fallback = (fallback_transcript or "").strip()
     effective_text_source = "asr" if (text_source or "").lower() == "asr" else "manual"
     transcribed_by_asr = False
     if auto_transcribe and raw_bytes and not effective_transcript and mode not in ("text", "face"):
@@ -298,6 +300,9 @@ async def analyze_upload(
             effective_transcript = asr_text
             effective_text_source = "asr"
             transcribed_by_asr = True
+        elif effective_fallback:
+            effective_transcript = effective_fallback
+            effective_text_source = "asr"
 
     baseline = get_speaker_baseline()
     try:
