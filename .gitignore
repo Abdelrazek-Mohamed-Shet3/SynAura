@@ -23,6 +23,8 @@ data/
 artifacts/*.db
 artifacts/*.db-journal
 artifacts/uploads/
+artifacts/public_url.txt
+artifacts/*.log
 
 # Large Trained PyTorch Checkpoints (hosted on GitHub Releases v1.0.0 due to >100 MB size)
 artifacts/checkpoints/*.pt
