@@ -119,13 +119,21 @@ export default function HistoryFeed({ items = [], onLoadItem, onDeleteItem, t = 
                       <span className="font-semibold text-slate-700">{confPct}% confidence</span>
                     </div>
                     <span>
-                      Audio {Math.round(item.audio_pct)}% / Text {Math.round(item.text_pct)}%
+                      Audio {Math.round(item.audio_pct)}% · Text {Math.round(item.text_pct)}% · Face {Math.round(item.face_pct ?? 0)}%
                     </span>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 self-end sm:self-center">
-                  <span className="rounded-full bg-emerald-100/80 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      item.valence <= -0.2
+                        ? "bg-rose-100/80 text-rose-700"
+                        : item.valence >= 0.2
+                          ? "bg-emerald-100/80 text-emerald-700"
+                          : "bg-sky-100/80 text-sky-700"
+                    }`}
+                  >
                     Valence {item.valence >= 0 ? "+" : ""}{item.valence.toFixed(2)}
                   </span>
                   {item.has_audio && (

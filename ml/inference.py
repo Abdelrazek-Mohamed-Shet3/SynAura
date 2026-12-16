@@ -287,7 +287,11 @@ class SynAuraInferenceEngine:
         elif total == 3:
             rel *= 0.72
         if (text_source or "").lower() == "asr":
-            rel *= 0.50
+            # Reward clean long Whisper transcripts up to 0.55 while staying strict on short/noisy ASR
+            if total >= 6 and known_ratio >= 0.65:
+                rel *= 0.55
+            else:
+                rel *= 0.42
         return round(float(min(1.0, max(0.0, rel))), 3), round(float(known_ratio), 3)
 
     def analyze(
@@ -475,33 +479,66 @@ class SynAuraInferenceEngine:
             face_probs,
         )
 
-        # Vocal-first & conflict resolution:
-        # 1) When transcript comes from ASR (Whisper / SpeechRecognition), vocal prosody (+ face)
-        #    anchors the decision so noisy speech-to-text mistakes cannot hijack the prediction.
-        # 2) When manual text disagrees with audio/face (sarcasm / masked affect), nonverbal consensus leads.
+        # Vocal-first & 2-of-3 consensus resolution:
+        # 1) When all 3 agree (no conflict) on clean ASR, trust fusion heavily so confidence stays crisp.
+        # 2) When 2 modalities agree (e.g. Audio+Face or Face+Text on clean long ASR), reinforce the consensus pair.
+        # 3) Otherwise vocal prosody (+ face) leads so noisy ASR cannot hijack the decision.
         resolved_fusion_probs = fusion_probs
         eff_gate_override: Optional[Tuple[float, float, float]] = None
+        a_lbl = ID_TO_LABEL[int(np.argmax(audio_probs))] if audio_probs is not None else None
+        t_lbl = ID_TO_LABEL[int(np.argmax(text_probs))] if (text_probs is not None and has_effective_text) else None
+        f_lbl = ID_TO_LABEL[int(np.argmax(face_probs))] if face_probs is not None else None
+
         if has_effective_text and (has_audio_flag or has_face_flag) and clean_source == "asr":
-            weighted_terms: List[Tuple[float, np.ndarray]] = [(0.18, fusion_probs)]
             w_a_eff = 0.0
             w_f_eff = 0.0
             w_t_eff = 0.0
-            if audio_probs is not None:
-                w_a_eff = 0.56 if face_probs is None else 0.36
-                weighted_terms.append((w_a_eff, audio_probs))
-            if face_probs is not None:
-                w_f_eff = 0.56 if audio_probs is None else 0.36
-                weighted_terms.append((w_f_eff, face_probs))
-            if text_probs is not None:
-                w_t_eff = 0.18 * text_reliability
-                weighted_terms.append((w_t_eff, text_probs))
+            if audio_probs is not None and face_probs is not None and f_lbl == t_lbl and f_lbl != a_lbl and text_reliability >= 0.35:
+                # 2-of-3 majority consensus: Face + clean Whisper Text agree
+                w_fus = 0.32
+                w_a_eff = 0.16
+                w_f_eff = 0.42
+                w_t_eff = 0.24 * text_reliability
+                weighted_terms = [(w_fus, fusion_probs), (w_a_eff, audio_probs), (w_f_eff, face_probs), (w_t_eff, text_probs)]
+            elif audio_probs is not None and face_probs is not None and a_lbl == f_lbl and a_lbl != t_lbl:
+                # 2-of-3 nonverbal consensus (Audio + Face agree over conflicting ASR text)
+                w_fus = 0.22
+                w_a_eff = 0.42
+                w_f_eff = 0.42
+                w_t_eff = 0.12 * text_reliability
+                weighted_terms = [(w_fus, fusion_probs), (w_a_eff, audio_probs), (w_f_eff, face_probs), (w_t_eff, text_probs)]
+            elif not conflict_analysis.get("is_conflict"):
+                # Aligned speech & modalities: preserve full fusion calibration while keeping audio > text share
+                w_fus = 0.46
+                weighted_terms = [(w_fus, fusion_probs)]
+                if audio_probs is not None:
+                    w_a_eff = 0.34 if face_probs is None else 0.22
+                    weighted_terms.append((w_a_eff, audio_probs))
+                if face_probs is not None:
+                    w_f_eff = 0.34 if audio_probs is None else 0.22
+                    weighted_terms.append((w_f_eff, face_probs))
+                if text_probs is not None:
+                    w_t_eff = 0.16 * text_reliability
+                    weighted_terms.append((w_t_eff, text_probs))
+            else:
+                w_fus = 0.18
+                weighted_terms = [(w_fus, fusion_probs)]
+                if audio_probs is not None:
+                    w_a_eff = 0.56 if face_probs is None else 0.38
+                    weighted_terms.append((w_a_eff, audio_probs))
+                if face_probs is not None:
+                    w_f_eff = 0.56 if audio_probs is None else 0.38
+                    weighted_terms.append((w_f_eff, face_probs))
+                if text_probs is not None:
+                    w_t_eff = 0.18 * text_reliability
+                    weighted_terms.append((w_t_eff, text_probs))
             total_w = sum(w for w, _ in weighted_terms)
             resolved_fusion_probs = sum((w / max(total_w, 1e-6)) * p for w, p in weighted_terms)
             resolved_fusion_probs = resolved_fusion_probs / max(float(resolved_fusion_probs.sum()), 1e-6)
             eff_gate_override = (
-                w_a_eff + (0.18 * float(gate[0]) if has_audio_flag else 0.0),
-                w_t_eff + (0.18 * text_reliability * float(gate[1]) if has_effective_text else 0.0),
-                w_f_eff + (0.18 * float(gate[2]) if has_face_flag else 0.0),
+                w_a_eff + (w_fus * float(gate[0]) if has_audio_flag else 0.0),
+                w_t_eff + (w_fus * text_reliability * float(gate[1]) if has_effective_text else 0.0),
+                w_f_eff + (w_fus * float(gate[2]) if has_face_flag else 0.0),
             )
         elif n_active >= 2 and conflict_analysis.get("is_conflict"):
             weighted_terms = [(0.24, fusion_probs)]
@@ -509,13 +546,15 @@ class SynAuraInferenceEngine:
             w_f_eff = 0.0
             w_t_eff = 0.0
             if audio_probs is not None and face_probs is not None:
-                w_a_eff = 0.36 * (0.5 + 0.5 * float(audio_probs.max()))
-                w_f_eff = 0.38 * (0.5 + 0.5 * float(face_probs.max()))
-                weighted_terms.append((w_a_eff, audio_probs))
-                weighted_terms.append((w_f_eff, face_probs))
-                if text_probs is not None:
-                    w_t_eff = 0.18 * text_reliability * (0.5 + 0.5 * float(text_probs.max()))
-                    weighted_terms.append((w_t_eff, text_probs))
+                if f_lbl == t_lbl and f_lbl != a_lbl and text_reliability >= 0.45:
+                    w_a_eff = 0.18 * (0.5 + 0.5 * float(audio_probs.max()))
+                    w_f_eff = 0.42 * (0.5 + 0.5 * float(face_probs.max()))
+                    w_t_eff = 0.30 * text_reliability * (0.5 + 0.5 * float(text_probs.max()))
+                else:
+                    w_a_eff = 0.38 * (0.5 + 0.5 * float(audio_probs.max()))
+                    w_f_eff = 0.40 * (0.5 + 0.5 * float(face_probs.max()))
+                    w_t_eff = 0.16 * text_reliability * (0.5 + 0.5 * float(text_probs.max()))
+                weighted_terms.extend([(w_a_eff, audio_probs), (w_f_eff, face_probs), (w_t_eff, text_probs)])
             elif audio_probs is not None:
                 w_a_eff = 0.54 * (0.5 + 0.5 * float(audio_probs.max()))
                 weighted_terms.append((w_a_eff, audio_probs))

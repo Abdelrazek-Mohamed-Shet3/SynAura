@@ -1070,7 +1070,7 @@ export default function App() {
                     </div>
                     <div className="mt-1 text-xs font-semibold text-slate-700">{t.kpiCognitive}</div>
                     <div className="text-[11px] text-slate-500">
-                      Valence: {cog ? `${cog.valence >= 0 ? "+" : ""}${cog.valence.toFixed(2)}` : "—"}
+                      Valence: {cog ? `${cog.valence >= 0 ? "+" : ""}${cog.valence.toFixed(2)} (${cog.valence <= -0.2 ? "Negative" : cog.valence >= 0.2 ? "Positive" : "Neutral"})` : "—"}
                     </div>
                   </div>
 
