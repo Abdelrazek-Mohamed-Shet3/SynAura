@@ -59,3 +59,36 @@
   background: rgba(255, 255, 255, 0.28);
   border-radius: 999px;
 }
+
+@keyframes synauraHeartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.22); }
+  30% { transform: scale(1.02); }
+  45% { transform: scale(1.16); }
+  65% { transform: scale(1); }
+}
+
+@keyframes synauraHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.45) rotate(0deg);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--hx, 0px), var(--hy, -180px), 0) scale(1.18) rotate(var(--hr, 16deg));
+  }
+}
+
+.animate-synaura-heartbeat {
+  animation: synauraHeartbeat 1.35s ease-in-out infinite;
+}
+
+.animate-synaura-heart-float {
+  animation: synauraHeartFloat var(--hdur, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) var(--hdelay, 0s) forwards;
+}
