@@ -31,6 +31,7 @@ import CircumplexPlot from "./components/CircumplexPlot";
 import CrossAttentionHeatmap from "./components/CrossAttentionHeatmap";
 import DonutChart from "./components/DonutChart";
 import HistoryFeed from "./components/HistoryFeed";
+import IntroSplash from "./components/IntroSplash";
 import LatentSpaceExplorer from "./components/LatentSpaceExplorer";
 import LiveMicVisualizer from "./components/LiveMicVisualizer";
 import LiveWebcamCapture from "./components/LiveWebcamCapture";
@@ -92,6 +93,8 @@ export default function App() {
   const [lang, setLang] = useState("en");
   const [themeKey, setThemeKey] = useState("ocean");
   const [showDiag, setShowDiag] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+  const [splashKey, setSplashKey] = useState(0);
 
   const [health, setHealth] = useState(null);
   const [metrics, setMetrics] = useState(null);
@@ -582,17 +585,26 @@ export default function App() {
 
   return (
     <div dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen p-3 sm:p-5">
+      {showSplash && <IntroSplash key={splashKey} onDone={() => setShowSplash(false)} />}
       <div className="mx-auto flex max-w-[1460px] flex-col gap-4 lg:flex-row">
         {/* Left Frosted Glass Sidebar */}
         <aside className="glass-sidebar flex w-full shrink-0 flex-col justify-between rounded-[28px] p-4 text-white lg:w-[248px]">
           <div>
-            <div className="mb-6 flex items-center gap-3 rounded-2xl bg-white/10 p-3">
+            <button
+              type="button"
+              onClick={() => {
+                setSplashKey((k) => k + 1);
+                setShowSplash(true);
+              }}
+              title="Replay split-logo intro"
+              className="mb-6 flex w-full items-center gap-3 rounded-2xl bg-white/10 p-3 text-left transition hover:bg-white/15"
+            >
               <SynAuraLogo className="h-10 w-10 shrink-0 drop-shadow-[0_6px_18px_rgba(34,211,238,0.45)]" />
               <div>
                 <div className="text-sm font-bold tracking-tight">SynAura</div>
                 <div className="text-[11px] text-sky-200/80">{t.brandSub}</div>
               </div>
-            </div>
+            </button>
 
             <div className="space-y-5">
               {navGroups.map((group) => (

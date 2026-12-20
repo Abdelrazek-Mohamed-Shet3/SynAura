@@ -1,4 +1,11 @@
+import { useId } from "react";
+
 export default function SynAuraLogo({ className = "h-10 w-10" }) {
+  const uid = useId().replace(/:/g, "");
+  const bgId = `synaura-bg-${uid}`;
+  const borderId = `synaura-border-${uid}`;
+  const glowId = `synaura-glow-${uid}`;
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -8,25 +15,33 @@ export default function SynAuraLogo({ className = "h-10 w-10" }) {
       aria-label="SynAura Logo"
     >
       <defs>
-        <linearGradient id="synaura-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+        <linearGradient id={bgId} x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#07142b" />
           <stop offset="55%" stopColor="#0d2645" />
           <stop offset="100%" stopColor="#113c5e" />
         </linearGradient>
-        <linearGradient id="synaura-border" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+        <linearGradient id={borderId} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.7" />
           <stop offset="50%" stopColor="#2dd4bf" stopOpacity="0.35" />
           <stop offset="100%" stopColor="#818cf8" stopOpacity="0.7" />
         </linearGradient>
-        <radialGradient id="synaura-core-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.4" />
+        <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.45" />
           <stop offset="100%" stopColor="#07142b" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#synaura-bg)" />
-      <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#synaura-border)" strokeWidth="1.5" />
-      <circle cx="32" cy="32" r="23" fill="url(#synaura-core-glow)" />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#${bgId})`} />
+      <rect
+        x="2.75"
+        y="2.75"
+        width="58.5"
+        height="58.5"
+        rx="15.25"
+        stroke={`url(#${borderId})`}
+        strokeWidth="1.5"
+      />
+      <circle cx="32" cy="32" r="23" fill={`url(#${glowId})`} />
 
       {/* Top Tri-Modal Ribbons (Audio -> Text -> Vision) */}
       <path d="M18 37 C11 23 22 13 37 10" stroke="#38bdf8" strokeWidth="3.2" strokeLinecap="round" />
