@@ -92,3 +92,28 @@
 .animate-synaura-heart-float {
   animation: synauraHeartFloat var(--hdur, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) var(--hdelay, 0s) forwards;
 }
+
+@keyframes synauraAmbientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(var(--ax, 6px), var(--ay, -14px), 0) scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes synauraAuroraLine {
+  0% { transform: scaleX(0); opacity: 0.4; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+.animate-synaura-ambient {
+  animation: synauraAmbientDrift var(--adur, 3.2s) ease-in-out var(--adelay, 0s) infinite;
+}
+
+.animate-synaura-progress {
+  transform-origin: left center;
+  animation: synauraAuroraLine 4s linear forwards;
+}
