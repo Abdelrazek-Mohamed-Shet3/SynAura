@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -583,9 +583,11 @@ export default function App() {
   const faceTel = analysis?.face_telemetry;
   const comp = analysis?.model_comparison || {};
 
+  const handleSplashDone = useCallback(() => setShowSplash(false), []);
+
   return (
     <div dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen p-3 sm:p-5">
-      {showSplash && <IntroSplash key={splashKey} onDone={() => setShowSplash(false)} />}
+      {showSplash && <IntroSplash key={splashKey} onDone={handleSplashDone} />}
       <div className="mx-auto flex max-w-[1460px] flex-col gap-4 lg:flex-row">
         {/* Left Frosted Glass Sidebar */}
         <aside className="glass-sidebar flex w-full shrink-0 flex-col justify-between rounded-[28px] p-4 text-white lg:w-[248px]">
